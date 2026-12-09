@@ -1,5 +1,5 @@
 diff --git a/node_modules/strapi-import-export/dist/server/index.js b/node_modules/strapi-import-export/dist/server/index.js
-index d9e9b69..f98e9fd 100644
+index d9e9b69..8286445 100644
 --- a/node_modules/strapi-import-export/dist/server/index.js
 +++ b/node_modules/strapi-import-export/dist/server/index.js
 @@ -13603,7 +13603,12 @@ async function findEntries(slug, deepness, { search, ids }) {
@@ -16,6 +16,17 @@ index d9e9b69..f98e9fd 100644
      return entries;
    } catch (_2) {
      return [];
+@@ -110162,7 +110167,7 @@ const importFile = async ({ url, name, alternativeText, caption }, user) => {
+         files: {
+-          name: file2.name,
+-          type: file2.type,
++          originalFilename: file2.name,
++          mimetype: file2.type,
+           size: file2.size,
+-          path: file2.path
++          filepath: file2.path
+         },
+         data: {
 @@ -110951,7 +110956,7 @@ const updateOrCreateCollectionTypeEntry = async (user, slug, fileId, fileEntry,
        });
      } else {
@@ -53,7 +64,7 @@ index d9e9b69..f98e9fd 100644
          });
        }
 diff --git a/node_modules/strapi-import-export/dist/server/index.mjs b/node_modules/strapi-import-export/dist/server/index.mjs
-index 8a9071e..4bd99ab 100644
+index 8a9071e..53a4c65 100644
 --- a/node_modules/strapi-import-export/dist/server/index.mjs
 +++ b/node_modules/strapi-import-export/dist/server/index.mjs
 @@ -13583,7 +13583,12 @@ async function findEntries(slug, deepness, { search, ids }) {
@@ -70,6 +81,17 @@ index 8a9071e..4bd99ab 100644
      return entries;
    } catch (_2) {
      return [];
+@@ -110142,7 +110147,7 @@ const importFile = async ({ url, name, alternativeText, caption }, user) => {
+         files: {
+-          name: file2.name,
+-          type: file2.type,
++          originalFilename: file2.name,
++          mimetype: file2.type,
+           size: file2.size,
+-          path: file2.path
++          filepath: file2.path
+         },
+         data: {
 @@ -110931,7 +110936,7 @@ const updateOrCreateCollectionTypeEntry = async (user, slug, fileId, fileEntry,
        });
      } else {
