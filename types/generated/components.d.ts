@@ -478,7 +478,7 @@ export interface SharedLink extends Struct.ComponentSchema {
   };
   attributes: {
     children: Schema.Attribute.JSON;
-    description: Schema.Attribute.String;
+    description: Schema.Attribute.Text;
     external: Schema.Attribute.Boolean;
     icon: Schema.Attribute.String;
     label: Schema.Attribute.String;
