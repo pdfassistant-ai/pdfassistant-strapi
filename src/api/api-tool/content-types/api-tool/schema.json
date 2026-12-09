@@ -80,8 +80,8 @@
     },
     "seo": {
       "type": "component",
-      "repeatable": false,
-      "component": "shared.seo"
+      "component": "shared.seo",
+      "repeatable": false
     },
     "faq": {
       "type": "dynamiczone",
@@ -98,6 +98,16 @@
     },
     "cloud_only": {
       "type": "boolean"
+    },
+    "ai_tool": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": false
+    },
+    "dvs_tool": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": false
     }
   }
 }

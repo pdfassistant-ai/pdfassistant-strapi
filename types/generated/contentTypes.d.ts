@@ -519,6 +519,7 @@ export interface ApiApiToolApiTool extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
+    ai_tool: Schema.Attribute.Component<'shared.link', false>;
     api_tool_bucket: Schema.Attribute.Relation<
       'manyToOne',
       'api::api-tool-bucket.api-tool-bucket'
@@ -531,6 +532,7 @@ export interface ApiApiToolApiTool extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    dvs_tool: Schema.Attribute.Component<'shared.link', false>;
     faq: Schema.Attribute.DynamicZone<['shared.faq']>;
     header_blurb: Schema.Attribute.String;
     icon: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
