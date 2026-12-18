@@ -100,14 +100,10 @@
       "type": "boolean"
     },
     "ai_tool": {
-      "type": "component",
-      "component": "shared.link",
-      "repeatable": false
+      "type": "boolean"
     },
     "dvs_tool": {
-      "type": "component",
-      "component": "shared.link",
-      "repeatable": false
+      "type": "boolean"
     }
   }
 }
