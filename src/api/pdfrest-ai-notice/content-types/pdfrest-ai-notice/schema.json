@@ -1,0 +1,20 @@
+{
+  "kind": "singleType",
+  "collectionName": "pdfrest_ai_notices",
+  "info": {
+    "singularName": "pdfrest-ai-notice",
+    "pluralName": "pdfrest-ai-notices",
+    "displayName": "Pdfrest AI Notice"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "ai_tooltip": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": false
+    }
+  }
+}

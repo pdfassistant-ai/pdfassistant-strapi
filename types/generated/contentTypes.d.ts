@@ -1141,6 +1141,35 @@ export interface ApiPdfassistantProductPdfassistantProduct
   };
 }
 
+export interface ApiPdfrestAiNoticePdfrestAiNotice
+  extends Struct.SingleTypeSchema {
+  collectionName: 'pdfrest_ai_notices';
+  info: {
+    displayName: 'Pdfrest AI Notice';
+    pluralName: 'pdfrest-ai-notices';
+    singularName: 'pdfrest-ai-notice';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    ai_tooltip: Schema.Attribute.Component<'shared.link', false>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::pdfrest-ai-notice.pdfrest-ai-notice'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiPdfrestApiToolkitPdfrestApiToolkit
   extends Struct.SingleTypeSchema {
   collectionName: 'pdfrest_api_toolkits';
@@ -2294,6 +2323,7 @@ declare module '@strapi/strapi' {
       'api::pdfassistant-plugins-overview.pdfassistant-plugins-overview': ApiPdfassistantPluginsOverviewPdfassistantPluginsOverview;
       'api::pdfassistant-pricing.pdfassistant-pricing': ApiPdfassistantPricingPdfassistantPricing;
       'api::pdfassistant-product.pdfassistant-product': ApiPdfassistantProductPdfassistantProduct;
+      'api::pdfrest-ai-notice.pdfrest-ai-notice': ApiPdfrestAiNoticePdfrestAiNotice;
       'api::pdfrest-api-toolkit.pdfrest-api-toolkit': ApiPdfrestApiToolkitPdfrestApiToolkit;
       'api::pdfrest-container-license-key-request.pdfrest-container-license-key-request': ApiPdfrestContainerLicenseKeyRequestPdfrestContainerLicenseKeyRequest;
       'api::pdfrest-data-processing-agreement.pdfrest-data-processing-agreement': ApiPdfrestDataProcessingAgreementPdfrestDataProcessingAgreement;
