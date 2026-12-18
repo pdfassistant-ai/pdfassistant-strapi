@@ -855,6 +855,35 @@ export interface ApiDocumentationDocumentation extends Struct.SingleTypeSchema {
   };
 }
 
+export interface ApiDvsNoticeDvsNotice extends Struct.SingleTypeSchema {
+  collectionName: 'dvs_notices';
+  info: {
+    displayName: 'DVS Notice';
+    pluralName: 'dvs-notices';
+    singularName: 'dvs-notice';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.RichText;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::dvs-notice.dvs-notice'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    title: Schema.Attribute.Text;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiGlobalGlobal extends Struct.SingleTypeSchema {
   collectionName: 'globals';
   info: {
@@ -2256,6 +2285,7 @@ declare module '@strapi/strapi' {
       'api::documentation-section.documentation-section': ApiDocumentationSectionDocumentationSection;
       'api::documentation-topic.documentation-topic': ApiDocumentationTopicDocumentationTopic;
       'api::documentation.documentation': ApiDocumentationDocumentation;
+      'api::dvs-notice.dvs-notice': ApiDvsNoticeDvsNotice;
       'api::global.global': ApiGlobalGlobal;
       'api::llms-txt.llms-txt': ApiLlmsTxtLlmsTxt;
       'api::pdfassistant-homepage.pdfassistant-homepage': ApiPdfassistantHomepagePdfassistantHomepage;
