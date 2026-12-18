@@ -855,35 +855,6 @@ export interface ApiDocumentationDocumentation extends Struct.SingleTypeSchema {
   };
 }
 
-export interface ApiDvsNoticeDvsNotice extends Struct.SingleTypeSchema {
-  collectionName: 'dvs_notices';
-  info: {
-    displayName: 'DVS Notice';
-    pluralName: 'dvs-notices';
-    singularName: 'dvs-notice';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    description: Schema.Attribute.RichText;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::dvs-notice.dvs-notice'
-    > &
-      Schema.Attribute.Private;
-    publishedAt: Schema.Attribute.DateTime;
-    title: Schema.Attribute.Text;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-  };
-}
-
 export interface ApiGlobalGlobal extends Struct.SingleTypeSchema {
   collectionName: 'globals';
   info: {
@@ -1314,6 +1285,37 @@ export interface ApiPdfrestDocumentationPagePdfrestDocumentationPage
     seo: Schema.Attribute.Component<'shared.seo', false>;
     slug: Schema.Attribute.UID<'title'>;
     title: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiPdfrestDvsNoticePdfrestDvsNotice
+  extends Struct.SingleTypeSchema {
+  collectionName: 'pdfrest_dvs_notices';
+  info: {
+    displayName: 'Pdfrest DVS Notice';
+    pluralName: 'pdfrest-dvs-notices';
+    singularName: 'pdfrest-dvs-notice';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.RichText;
+    dvs_tooltip: Schema.Attribute.Component<'shared.link', false>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::pdfrest-dvs-notice.pdfrest-dvs-notice'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    title: Schema.Attribute.Text;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -2285,7 +2287,6 @@ declare module '@strapi/strapi' {
       'api::documentation-section.documentation-section': ApiDocumentationSectionDocumentationSection;
       'api::documentation-topic.documentation-topic': ApiDocumentationTopicDocumentationTopic;
       'api::documentation.documentation': ApiDocumentationDocumentation;
-      'api::dvs-notice.dvs-notice': ApiDvsNoticeDvsNotice;
       'api::global.global': ApiGlobalGlobal;
       'api::llms-txt.llms-txt': ApiLlmsTxtLlmsTxt;
       'api::pdfassistant-homepage.pdfassistant-homepage': ApiPdfassistantHomepagePdfassistantHomepage;
@@ -2297,6 +2298,7 @@ declare module '@strapi/strapi' {
       'api::pdfrest-container-license-key-request.pdfrest-container-license-key-request': ApiPdfrestContainerLicenseKeyRequestPdfrestContainerLicenseKeyRequest;
       'api::pdfrest-data-processing-agreement.pdfrest-data-processing-agreement': ApiPdfrestDataProcessingAgreementPdfrestDataProcessingAgreement;
       'api::pdfrest-documentation-page.pdfrest-documentation-page': ApiPdfrestDocumentationPagePdfrestDocumentationPage;
+      'api::pdfrest-dvs-notice.pdfrest-dvs-notice': ApiPdfrestDvsNoticePdfrestDvsNotice;
       'api::pdfrest-global.pdfrest-global': ApiPdfrestGlobalPdfrestGlobal;
       'api::pdfrest-pricing-card.pdfrest-pricing-card': ApiPdfrestPricingCardPdfrestPricingCard;
       'api::pdfrest-pricing-section.pdfrest-pricing-section': ApiPdfrestPricingSectionPdfrestPricingSection;

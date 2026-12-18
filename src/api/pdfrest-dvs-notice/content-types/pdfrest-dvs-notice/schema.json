@@ -1,0 +1,26 @@
+{
+  "kind": "singleType",
+  "collectionName": "pdfrest_dvs_notices",
+  "info": {
+    "singularName": "pdfrest-dvs-notice",
+    "pluralName": "pdfrest-dvs-notices",
+    "displayName": "Pdfrest DVS Notice"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "text"
+    },
+    "description": {
+      "type": "richtext"
+    },
+    "dvs_tooltip": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": false
+    }
+  }
+}
