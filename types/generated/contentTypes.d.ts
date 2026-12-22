@@ -1016,16 +1016,7 @@ export interface ApiPdfassistantHtmlPagePdfassistantHtmlPage
       'api::pdfassistant-html-page.pdfassistant-html-page'
     > &
       Schema.Attribute.Private;
-    page_type: Schema.Attribute.Enumeration<
-      [
-        'features',
-        'use-cases',
-        'integrations',
-        'ai-connections',
-        'adobe-express-add-ons',
-        'api',
-      ]
-    >;
+    page_type: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
     rank: Schema.Attribute.Integer;
     seo: Schema.Attribute.Component<'shared.seo', false>;

@@ -152,9 +152,9 @@ Best practice:
 ### `page_type`
 
 What it is:
-The section this page belongs to.
+Short text for the section this page belongs to.
 
-Allowed values:
+These values identify established page types on the site.
 
 - `features`
 - `use-cases`
@@ -165,10 +165,13 @@ Allowed values:
 
 How to choose:
 
-- Pick the option that best matches the page topic.
+- Reuse the exact value when the page belongs to an established section.
 - Use `ai-connections` for AI connection pages.
 - Use `adobe-express-add-ons` for Adobe Express add-on pages.
 - Use `use-cases` for workflow or scenario pages.
+
+To create a new page type, enter a section name in `page_type` that is unique
+among the site's sections. Reuse that value for other pages in the new section.
 
 ### `html_head`
 

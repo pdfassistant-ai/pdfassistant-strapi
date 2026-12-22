@@ -43,15 +43,19 @@ Generate content for these fields:
 
 ### `page_type`
 
-- Must be one of:
-  - `features`
-  - `use-cases`
-  - `integrations`
-  - `ai-connections`
-  - `adobe-express-add-ons`
-  - `api`
+`page_type` is a short text field. These values identify established page
+types on the site.
 
-Choose the closest matching category and do not invent new values.
+- `features`
+- `use-cases`
+- `integrations`
+- `ai-connections`
+- `adobe-express-add-ons`
+- `api`
+
+Reuse the exact value for an established section. To create a new page type,
+enter a section name that is unique among the site's sections. Reuse that
+value for other pages in the new section.
 
 ### `html_head`
 
@@ -240,7 +244,8 @@ stable while colors, borders, shadows, and contrast change.
 7. Keep output easy for a human editor to paste into Strapi.
 8. Leave `slug` blank for overview pages.
 9. Use valid JSON for `structured_data`.
-10. Use only the allowed `page_type` enum values.
+10. Reuse the exact `page_type` value for an established section. Use a unique
+    section name when creating a new page type.
 11. Use Tailwind `dark:` variants for every visual element that has color,
     border, ring, shadow, gradient, hover, focus, icon, or prose styling.
 12. Add color transitions so Nuxt 3 color-mode changes do not snap abruptly or
