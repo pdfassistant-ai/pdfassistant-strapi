@@ -28,15 +28,7 @@
       "type": "integer"
     },
     "page_type": {
-      "type": "enumeration",
-      "enum": [
-        "features",
-        "use-cases",
-        "integrations",
-        "ai-connections",
-        "adobe-express-add-ons",
-        "api"
-      ]
+      "type": "string"
     },
     "html_head": {
       "type": "component",
