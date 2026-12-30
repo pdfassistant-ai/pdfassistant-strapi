@@ -4,7 +4,7 @@ Strapi comes with a full featured [Command Line Interface](https://docs.strapi.i
 
 ## Strapi 5 migration notes
 
-This project runs on Strapi 5.52.0 and requires Node.js 22.
+This project runs on Strapi 5.68.0 and requires Node.js 22.24.0 or later in the 22.x series.
 
 - GraphQL v4 compatibility mode is temporarily enabled in `config/plugins.js`. Migrate API consumers to the Strapi 5 GraphQL response format before disabling it.
 - REST consumers that still expect the Strapi 4 response shape must send the `Strapi-Response-Format: v4` header while they are being migrated.
